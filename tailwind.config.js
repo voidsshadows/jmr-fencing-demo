@@ -9,15 +9,17 @@ export default {
       },
       colors: {
         brand: {
-          dark: '#1f2937',
-          accent: '#8b5e3c',
-          soft: '#f7f4f1',
-          muted: '#4b5563',
-          line: '#e5e7eb',
+          dark: '#0b1a2f',
+          deep: '#102544',
+          accent: '#1e4e8c',
+          light: '#4f86c6',
+          soft: '#eef4fb',
+          muted: '#44556f',
+          line: '#d7e3f3',
         },
       },
       boxShadow: {
-        warm: '0 18px 45px rgba(0,0,0,0.14)',
+        warm: '0 18px 45px rgba(8, 24, 49, 0.24)',
       },
     },
   },

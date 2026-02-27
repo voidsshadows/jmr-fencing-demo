@@ -10,11 +10,7 @@ const fadeUp = {
 }
 
 function FenceLogo({ size = 'h-14 w-14' }) {
-  return (
-    <div className={`${size} overflow-hidden rounded-md border border-brand-line bg-white`}>
-      <img src={logo} alt="JMR fence icon" className="h-full w-full scale-[1.45] object-cover object-bottom" loading="lazy" />
-    </div>
-  )
+  return <img src={logo} alt="JMR logo" className={`${size} object-contain`} loading="lazy" />
 }
 
 function PasswordGate({ children }) {
@@ -116,16 +112,28 @@ const Section = ({ title, children, id, tint = false }) => (
 
 function HeroBlock() {
   return (
-    <section className="bg-white py-20 md:py-24">
-      <div className="mx-auto flex w-[92%] max-w-6xl flex-col items-center text-center">
+    <section className="relative overflow-hidden bg-gradient-to-br from-brand-dark via-brand-deep to-[#16345e] py-20 md:py-28">
+      <motion.div
+        aria-hidden
+        className="absolute -left-20 top-10 h-64 w-64 rounded-full bg-brand-light/20 blur-3xl"
+        animate={{ x: [0, 40, 0], y: [0, 20, 0] }}
+        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+      />
+      <motion.div
+        aria-hidden
+        className="absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-blue-300/20 blur-3xl"
+        animate={{ x: [0, -45, 0], y: [0, -20, 0] }}
+        transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+      />
+      <div className="relative mx-auto flex w-[92%] max-w-6xl flex-col items-center text-center">
         <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}>
-          <FenceLogo size="h-24 w-24 md:h-28 md:w-28" />
+          <FenceLogo size="h-28 w-36 md:h-36 md:w-52" />
         </motion.div>
-        <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="mt-6 font-heading text-4xl md:text-6xl">JMR Fencing</motion.h1>
-        <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18 }} className="mt-3 max-w-2xl text-brand-muted">Fence Builds & Repairs for Homeowners in Harlingen and the Rio Grande Valley.</motion.p>
+        <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="mt-6 font-heading text-4xl text-white md:text-6xl">JMR Fencing</motion.h1>
+        <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18 }} className="mt-3 max-w-2xl text-blue-100">Fence Builds & Repairs for Homeowners in Harlingen and the Rio Grande Valley.</motion.p>
         <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.26 }} className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <a href="#quote" className="rounded-full bg-brand-accent px-6 py-3 font-bold text-white transition hover:scale-105 hover:brightness-95">Get a Free Quote</a>
-          <a href="tel:+19560000000" className="rounded-full border-2 border-brand-dark px-6 py-3 font-bold transition hover:scale-105 hover:bg-brand-dark hover:text-white">Call Now</a>
+          <a href="#quote" className="rounded-full bg-brand-light px-6 py-3 font-bold text-brand-dark transition hover:scale-105 hover:brightness-110">Get a Free Quote</a>
+          <a href="tel:+19560000000" className="rounded-full border-2 border-blue-200 px-6 py-3 font-bold text-white transition hover:scale-105 hover:bg-white hover:text-brand-dark">Call Now</a>
         </motion.div>
       </div>
     </section>
