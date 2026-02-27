@@ -9,18 +9,15 @@ export default {
       },
       colors: {
         brand: {
-          dark: '#2B1A10',
-          wood: '#A66B1F',
-          gold: '#C58A2B',
-          tan: '#EED8AE',
-          cream: '#F8EED9',
+          dark: '#1f2937',
+          accent: '#8b5e3c',
+          soft: '#f7f4f1',
+          muted: '#4b5563',
+          line: '#e5e7eb',
         },
       },
       boxShadow: {
-        warm: '0 18px 45px rgba(54, 30, 12, 0.18)',
-      },
-      backgroundImage: {
-        'hero-glow': 'radial-gradient(circle at 10% 10%, rgba(197,138,43,0.25), transparent 40%), radial-gradient(circle at 90% 90%, rgba(43,26,16,0.25), transparent 35%)',
+        warm: '0 18px 45px rgba(0,0,0,0.14)',
       },
     },
   },

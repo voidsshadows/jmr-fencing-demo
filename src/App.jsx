@@ -9,6 +9,14 @@ const fadeUp = {
   show: { opacity: 1, y: 0 },
 }
 
+function FenceLogo({ size = 'h-14 w-14' }) {
+  return (
+    <div className={`${size} overflow-hidden rounded-md border border-brand-line bg-white`}>
+      <img src={logo} alt="JMR fence icon" className="h-full w-full scale-[1.45] object-cover object-bottom" loading="lazy" />
+    </div>
+  )
+}
+
 function PasswordGate({ children }) {
   const [ok, setOk] = useState(localStorage.getItem('jmr-demo-auth') === 'ok')
   const [value, setValue] = useState('')
@@ -18,7 +26,7 @@ function PasswordGate({ children }) {
 
   return (
     <div className="fixed inset-0 z-[120] grid place-items-center bg-black/70 p-4">
-      <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="w-full max-w-md rounded-2xl border border-brand-gold/50 bg-brand-cream p-6 shadow-warm">
+      <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="w-full max-w-md rounded-2xl border border-brand-line bg-white p-6 shadow-warm">
         <h2 className="font-heading text-2xl">Protected Demo</h2>
         <p className="mt-2 text-sm">Enter password to view JMR Fencing demo.</p>
         <form
@@ -31,8 +39,8 @@ function PasswordGate({ children }) {
             } else setErr('Wrong password.')
           }}
         >
-          <input className="w-full rounded-xl border border-brand-wood/40 bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-brand-gold" type="password" placeholder="Password" value={value} onChange={(e) => setValue(e.target.value)} />
-          <button className="w-full rounded-xl bg-brand-dark px-4 py-3 font-semibold text-brand-cream transition hover:scale-[1.02] hover:bg-black">Enter Demo</button>
+          <input className="w-full rounded-xl border border-brand-line bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-brand-accent" type="password" placeholder="Password" value={value} onChange={(e) => setValue(e.target.value)} />
+          <button className="w-full rounded-xl bg-brand-dark px-4 py-3 font-semibold text-white transition hover:scale-[1.02] hover:bg-black">Enter Demo</button>
           <p className="h-5 text-sm text-red-700">{err}</p>
         </form>
       </motion.div>
@@ -57,23 +65,23 @@ function Navbar() {
   ]
 
   return (
-    <header className={`sticky top-0 z-50 transition ${scrolled ? 'bg-brand-cream/95 shadow-md backdrop-blur' : 'bg-brand-cream/90'}`}>
+    <header className={`sticky top-0 z-50 transition ${scrolled ? 'bg-white/95 shadow-md backdrop-blur' : 'bg-white/90'}`}>
       <div className="mx-auto flex w-[92%] max-w-6xl items-center justify-between py-3">
         <Link to="/" className="flex items-center gap-3">
-          <img src={logo} alt="JMR Fencing logo" className="h-12 w-12 rounded-md border border-brand-gold/40" loading="lazy" />
+          <FenceLogo size="h-12 w-12" />
           <div>
             <p className="font-heading text-lg leading-none">JMR Fencing</p>
-            <p className="text-xs text-brand-dark/80">Harlingen • Rio Grande Valley</p>
+            <p className="text-xs text-brand-muted">Harlingen • Rio Grande Valley</p>
           </div>
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
           {links.map(([to, label]) => (
-            <NavLink key={to} to={to} className={({ isActive }) => `text-sm font-semibold transition ${isActive ? 'text-brand-wood' : 'hover:text-brand-wood'}`}>
+            <NavLink key={to} to={to} className={({ isActive }) => `text-sm font-semibold transition ${isActive ? 'text-brand-accent' : 'hover:text-brand-accent'}`}>
               {label}
             </NavLink>
           ))}
-          <a href="tel:+19560000000" className="inline-flex items-center gap-2 rounded-full bg-brand-dark px-4 py-2 text-sm font-bold text-brand-cream transition hover:scale-105 hover:bg-black"><Phone size={16} />Call Now</a>
+          <a href="tel:+19560000000" className="inline-flex items-center gap-2 rounded-full bg-brand-dark px-4 py-2 text-sm font-bold text-white transition hover:scale-105 hover:bg-black"><Phone size={16} />Call Now</a>
         </nav>
 
         <button className="md:hidden" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu">{open ? <X /> : <Menu />}</button>
@@ -81,14 +89,14 @@ function Navbar() {
 
       <AnimatePresence>
         {open && (
-          <motion.nav initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden border-t border-brand-gold/20 bg-brand-cream md:hidden">
+          <motion.nav initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden border-t border-brand-line bg-white md:hidden">
             <div className="mx-auto flex w-[92%] max-w-6xl flex-col gap-3 py-4">
               {links.map(([to, label]) => (
                 <NavLink key={to} to={to} onClick={() => setOpen(false)} className="font-semibold">
                   {label}
                 </NavLink>
               ))}
-              <a href="tel:+19560000000" className="inline-flex w-fit items-center gap-2 rounded-full bg-brand-dark px-4 py-2 text-sm font-bold text-brand-cream"><Phone size={16} />Call Now</a>
+              <a href="tel:+19560000000" className="inline-flex w-fit items-center gap-2 rounded-full bg-brand-dark px-4 py-2 text-sm font-bold text-white"><Phone size={16} />Call Now</a>
             </div>
           </motion.nav>
         )}
@@ -97,14 +105,58 @@ function Navbar() {
   )
 }
 
-const Section = ({ title, children, id }) => (
-  <motion.section id={id} variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.18 }} transition={{ duration: 0.55 }} className="py-16">
+const Section = ({ title, children, id, tint = false }) => (
+  <motion.section id={id} variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.18 }} transition={{ duration: 0.55 }} className={`py-16 ${tint ? 'bg-brand-soft' : ''}`}>
     <div className="mx-auto w-[92%] max-w-6xl">
       {title && <h2 className="font-heading text-3xl md:text-4xl">{title}</h2>}
       {children}
     </div>
   </motion.section>
 )
+
+function HeroBlock() {
+  return (
+    <section className="bg-white py-20 md:py-24">
+      <div className="mx-auto flex w-[92%] max-w-6xl flex-col items-center text-center">
+        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}>
+          <FenceLogo size="h-24 w-24 md:h-28 md:w-28" />
+        </motion.div>
+        <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="mt-6 font-heading text-4xl md:text-6xl">JMR Fencing</motion.h1>
+        <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18 }} className="mt-3 max-w-2xl text-brand-muted">Fence Builds & Repairs for Homeowners in Harlingen and the Rio Grande Valley.</motion.p>
+        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.26 }} className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a href="#quote" className="rounded-full bg-brand-accent px-6 py-3 font-bold text-white transition hover:scale-105 hover:brightness-95">Get a Free Quote</a>
+          <a href="tel:+19560000000" className="rounded-full border-2 border-brand-dark px-6 py-3 font-bold transition hover:scale-105 hover:bg-brand-dark hover:text-white">Call Now</a>
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
+function QuoteSection() {
+  return (
+    <Section id="quote" title="Get Your Free Quote" tint>
+      <div className="mt-6 grid gap-8 md:grid-cols-2">
+        <div>
+          <p className="text-brand-muted">Tell us about your project and we’ll follow up with a quick estimate.</p>
+          <ul className="mt-4 space-y-2 text-sm">
+            <li>• New fence builds</li>
+            <li>• Fence repairs</li>
+            <li>• Gate installations</li>
+          </ul>
+        </div>
+        <form className="rounded-2xl border border-brand-line bg-white p-6 shadow-sm">
+          <div className="space-y-3">
+            <input className="w-full rounded-xl border border-brand-line px-4 py-3" placeholder="Name" />
+            <input className="w-full rounded-xl border border-brand-line px-4 py-3" placeholder="Phone Number" />
+            <select className="w-full rounded-xl border border-brand-line px-4 py-3"><option>Fence Build</option><option>Fence Repair</option><option>Gate Installation</option></select>
+            <textarea className="w-full rounded-xl border border-brand-line px-4 py-3" rows="4" placeholder="Tell us about your project" />
+            <button className="w-full rounded-xl bg-brand-dark px-4 py-3 font-bold text-white transition hover:bg-black">Submit Estimate Request</button>
+          </div>
+        </form>
+      </div>
+    </Section>
+  )
+}
 
 function HomePage() {
   const serviceCards = [
@@ -115,49 +167,26 @@ function HomePage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-brand-cream bg-hero-glow">
-        <div className="mx-auto grid w-[92%] max-w-6xl gap-8 py-20 md:grid-cols-[1.2fr_.8fr] md:py-24">
-          <div>
-            <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="font-semibold uppercase tracking-[0.18em] text-brand-wood">Built for South Texas Homes</motion.p>
-            <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 }} className="mt-4 font-heading text-4xl leading-tight md:text-6xl">Rustic Fence Craftsmanship That Actually Lasts.</motion.h1>
-            <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="mt-5 max-w-2xl text-base text-brand-dark/90 md:text-lg">JMR Fencing helps homeowners in Harlingen and across the Rio Grande Valley with dependable fence builds and repairs. Straightforward pricing. Clean work. No runaround.</motion.p>
-            <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.28 }} className="mt-8 flex flex-wrap gap-3">
-              <a href="tel:+19560000000" className="rounded-full bg-brand-dark px-6 py-3 font-bold text-brand-cream transition hover:scale-105 hover:bg-black">Call Now</a>
-              <a href="#quote" className="rounded-full border-2 border-brand-dark px-6 py-3 font-bold transition hover:scale-105 hover:bg-brand-dark hover:text-brand-cream">Get Free Estimate</a>
-            </motion.div>
-          </div>
-
-          <motion.div id="quote" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }} className="rounded-3xl border border-brand-gold/45 bg-white/90 p-6 shadow-warm">
-            <h2 className="font-heading text-2xl">Request a Quote</h2>
-            <form className="mt-4 space-y-3">
-              <input className="w-full rounded-xl border border-brand-gold/40 px-4 py-3" placeholder="Name" />
-              <input className="w-full rounded-xl border border-brand-gold/40 px-4 py-3" placeholder="Phone Number" />
-              <select className="w-full rounded-xl border border-brand-gold/40 px-4 py-3"><option>Fence Build</option><option>Fence Repair</option><option>Gate Installation</option></select>
-              <textarea className="w-full rounded-xl border border-brand-gold/40 px-4 py-3" rows="4" placeholder="Tell us about your project" />
-              <button className="w-full rounded-xl bg-brand-wood px-4 py-3 font-bold text-white transition hover:scale-[1.01] hover:bg-brand-dark">Submit Estimate Request</button>
-            </form>
-            <p className="mt-2 text-xs text-brand-dark/70">Demo form. Not connected to backend.</p>
-          </motion.div>
-        </div>
-      </section>
+      <HeroBlock />
+      <QuoteSection />
 
       <Section title="What We Offer">
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {serviceCards.map(([title, desc, Icon], i) => (
-            <motion.article key={title} variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ delay: i * 0.1 }} whileHover={{ y: -6 }} className="rounded-2xl border border-brand-gold/30 bg-white p-6 shadow-sm hover:shadow-xl">
-              <Icon className="text-brand-wood" />
+            <motion.article key={title} variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ delay: i * 0.1 }} whileHover={{ y: -6 }} className="rounded-2xl border border-brand-line bg-white p-6 shadow-sm hover:shadow-xl">
+              <Icon className="text-brand-accent" />
               <h3 className="mt-3 text-xl font-bold">{title}</h3>
-              <p className="mt-2 text-sm text-brand-dark/80">{desc}</p>
+              <p className="mt-2 text-sm text-brand-muted">{desc}</p>
             </motion.article>
           ))}
         </div>
       </Section>
 
-      <Section title="Trusted by Valley Homeowners">
+      <Section title="Trusted by Valley Homeowners" tint>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {["'Quick quote, no hassle, and the fence came out perfect.'", "'They repaired storm damage fast and matched everything cleanly.'", "'Professional team, fair pricing, and great communication.'"].map((t, i) => (
-            <motion.blockquote key={i} whileHover={{ y: -4 }} className="rounded-2xl border border-brand-gold/30 bg-white p-6 shadow-sm">
-              <Star className="mb-3 text-brand-gold" size={18} />
+            <motion.blockquote key={i} whileHover={{ y: -4 }} className="rounded-2xl border border-brand-line bg-white p-6 shadow-sm">
+              <Star className="mb-3 text-brand-accent" size={18} />
               <p className="text-sm">{t}</p>
             </motion.blockquote>
           ))}
@@ -178,10 +207,10 @@ function ServicesPage() {
   ]
   return (
     <Section title="Fencing Services">
-      <p className="mt-4 max-w-3xl text-brand-dark/85">JMR Fencing focuses on practical, durable results for homeowners who want clean installation, good communication, and long-term value.</p>
+      <p className="mt-4 max-w-3xl text-brand-muted">JMR Fencing focuses on practical, durable results for homeowners who want clean installation, good communication, and long-term value.</p>
       <div className="mt-8 grid gap-3 md:grid-cols-2">
         {items.map((item, i) => (
-          <motion.div key={item} variants={fadeUp} initial="hidden" whileInView="show" transition={{ delay: i * 0.06 }} className="rounded-xl border border-brand-gold/30 bg-white p-4 font-medium">{item}</motion.div>
+          <motion.div key={item} variants={fadeUp} initial="hidden" whileInView="show" transition={{ delay: i * 0.06 }} className="rounded-xl border border-brand-line bg-white p-4 font-medium">{item}</motion.div>
         ))}
       </div>
     </Section>
@@ -192,10 +221,10 @@ function GalleryPage() {
   const shots = ['Backyard Privacy Build', 'Ranch Style Fence Line', 'Custom Gate Install', 'Fence Repair & Reset', 'Corner Lot Upgrade', 'Post Replacement Project']
   return (
     <Section title="Project Gallery">
-      <p className="mt-4 text-brand-dark/80">Portfolio placeholders for demo. Real project photos can be plugged in for final version.</p>
+      <p className="mt-4 text-brand-muted">Portfolio placeholders for demo. Real project photos can be plugged in for final version.</p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {shots.map((s, i) => (
-          <motion.div key={s} whileHover={{ scale: 1.02 }} className="group relative overflow-hidden rounded-2xl border border-brand-gold/30 bg-gradient-to-br from-brand-tan to-brand-cream p-8 min-h-36">
+        {shots.map((s) => (
+          <motion.div key={s} whileHover={{ scale: 1.02 }} className="group relative overflow-hidden rounded-2xl border border-brand-line bg-gradient-to-br from-white to-brand-soft p-8 min-h-36">
             <motion.div className="absolute inset-0 bg-black/0 transition group-hover:bg-black/10" />
             <p className="relative z-10 font-semibold">{s}</p>
           </motion.div>
@@ -207,24 +236,24 @@ function GalleryPage() {
 
 function ContactPage() {
   return (
-    <Section title="Contact JMR Fencing">
+    <Section title="Contact JMR Fencing" tint>
       <div className="mt-6 grid gap-8 md:grid-cols-2">
-        <div className="rounded-2xl border border-brand-gold/30 bg-white p-6">
+        <div className="rounded-2xl border border-brand-line bg-white p-6">
           <h3 className="text-xl font-bold">Call or Message</h3>
-          <p className="mt-3 text-brand-dark/80">Based in Harlingen, serving homeowners throughout the Rio Grande Valley.</p>
+          <p className="mt-3 text-brand-muted">Based in Harlingen, serving homeowners throughout the Rio Grande Valley.</p>
           <div className="mt-5 space-y-3 text-sm">
-            <p className="flex items-center gap-2"><Phone size={16} className="text-brand-wood" /> +1 (956) 000-0000</p>
-            <p className="flex items-center gap-2"><MapPin size={16} className="text-brand-wood" /> Harlingen, Texas</p>
-            <p>Facebook: <a className="font-semibold text-brand-wood underline" href="https://www.facebook.com/search/top?q=JMR%20fencing" target="_blank" rel="noreferrer">JMR fencing</a></p>
+            <p className="flex items-center gap-2"><Phone size={16} className="text-brand-accent" /> +1 (956) 000-0000</p>
+            <p className="flex items-center gap-2"><MapPin size={16} className="text-brand-accent" /> Harlingen, Texas</p>
+            <p>Facebook: <a className="font-semibold text-brand-accent underline" href="https://www.facebook.com/search/top?q=JMR%20fencing" target="_blank" rel="noreferrer">JMR fencing</a></p>
           </div>
         </div>
-        <form className="rounded-2xl border border-brand-gold/30 bg-white p-6">
+        <form className="rounded-2xl border border-brand-line bg-white p-6">
           <h3 className="text-xl font-bold">Send a Project Request</h3>
           <div className="mt-4 space-y-3">
-            <input className="w-full rounded-xl border border-brand-gold/40 px-4 py-3" placeholder="Full Name" />
-            <input className="w-full rounded-xl border border-brand-gold/40 px-4 py-3" placeholder="Phone" />
-            <textarea className="w-full rounded-xl border border-brand-gold/40 px-4 py-3" rows="5" placeholder="Project details" />
-            <button className="w-full rounded-xl bg-brand-dark px-4 py-3 font-bold text-brand-cream transition hover:bg-black">Request Callback</button>
+            <input className="w-full rounded-xl border border-brand-line px-4 py-3" placeholder="Full Name" />
+            <input className="w-full rounded-xl border border-brand-line px-4 py-3" placeholder="Phone" />
+            <textarea className="w-full rounded-xl border border-brand-line px-4 py-3" rows="5" placeholder="Project details" />
+            <button className="w-full rounded-xl bg-brand-dark px-4 py-3 font-bold text-white transition hover:bg-black">Request Callback</button>
           </div>
         </form>
       </div>
@@ -234,13 +263,13 @@ function ContactPage() {
 
 function Footer() {
   return (
-    <footer className="border-t border-brand-gold/30 bg-brand-cream py-10">
+    <footer className="border-t border-brand-line bg-white py-10">
       <div className="mx-auto flex w-[92%] max-w-6xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3">
-          <img src={logo} alt="JMR Fencing logo" className="h-12 w-12 rounded-md border border-brand-gold/40" loading="lazy" />
+          <FenceLogo size="h-12 w-12" />
           <div>
             <p className="font-heading text-lg">JMR Fencing</p>
-            <p className="text-sm text-brand-dark/80">Fence Builds & Repairs • Harlingen, TX</p>
+            <p className="text-sm text-brand-muted">Fence Builds & Repairs • Harlingen, TX</p>
           </div>
         </div>
         <p className="text-sm">© {new Date().getFullYear()} JMR Fencing. All rights reserved.</p>
@@ -255,7 +284,7 @@ function AppShell() {
   useEffect(() => window.scrollTo(0, 0), [location.pathname])
 
   return (
-    <div>
+    <div className="bg-white">
       <Navbar />
       <AnimatePresence mode="wait">
         <motion.div key={location.pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.28 }}>
