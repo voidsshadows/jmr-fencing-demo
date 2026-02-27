@@ -61,38 +61,38 @@ function Navbar() {
   ]
 
   return (
-    <header className={`sticky top-0 z-50 transition ${scrolled ? 'bg-white/95 shadow-md backdrop-blur' : 'bg-white/90'}`}>
+    <header className={`sticky top-0 z-50 border-b border-white/80 transition ${scrolled ? 'bg-brand-dark/95 shadow-md backdrop-blur' : 'bg-brand-dark/95'}`}>
       <div className="mx-auto flex w-[92%] max-w-6xl items-center justify-between py-3">
         <Link to="/" className="flex items-center gap-3">
           <FenceLogo size="h-12 w-12" />
           <div>
-            <p className="font-heading text-lg leading-none">JMR Fencing</p>
-            <p className="text-xs text-brand-muted">Harlingen • Rio Grande Valley</p>
+            <p className="font-heading text-lg leading-none text-white">JMR Fencing</p>
+            <p className="text-xs text-blue-100">Harlingen • Rio Grande Valley</p>
           </div>
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
           {links.map(([to, label]) => (
-            <NavLink key={to} to={to} className={({ isActive }) => `text-sm font-semibold transition ${isActive ? 'text-brand-accent' : 'hover:text-brand-accent'}`}>
+            <NavLink key={to} to={to} className={({ isActive }) => `text-sm font-semibold transition ${isActive ? 'text-brand-light' : 'text-blue-100 hover:text-white'}`}>
               {label}
             </NavLink>
           ))}
-          <a href="tel:+19560000000" className="inline-flex items-center gap-2 rounded-full bg-brand-dark px-4 py-2 text-sm font-bold text-white transition hover:scale-105 hover:bg-black"><Phone size={16} />Call Now</a>
+          <a href="tel:+19560000000" className="inline-flex items-center gap-2 rounded-full bg-brand-light px-4 py-2 text-sm font-bold text-brand-dark transition hover:scale-105 hover:brightness-110"><Phone size={16} />Call Now</a>
         </nav>
 
-        <button className="md:hidden" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu">{open ? <X /> : <Menu />}</button>
+        <button className="text-white md:hidden" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu">{open ? <X /> : <Menu />}</button>
       </div>
 
       <AnimatePresence>
         {open && (
-          <motion.nav initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden border-t border-brand-line bg-white md:hidden">
-            <div className="mx-auto flex w-[92%] max-w-6xl flex-col gap-3 py-4">
+          <motion.nav initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden border-t border-white/20 bg-brand-deep md:hidden">
+            <div className="mx-auto flex w-[92%] max-w-6xl flex-col gap-3 py-4 text-blue-100">
               {links.map(([to, label]) => (
                 <NavLink key={to} to={to} onClick={() => setOpen(false)} className="font-semibold">
                   {label}
                 </NavLink>
               ))}
-              <a href="tel:+19560000000" className="inline-flex w-fit items-center gap-2 rounded-full bg-brand-dark px-4 py-2 text-sm font-bold text-white"><Phone size={16} />Call Now</a>
+              <a href="tel:+19560000000" className="inline-flex w-fit items-center gap-2 rounded-full bg-brand-light px-4 py-2 text-sm font-bold text-brand-dark"><Phone size={16} />Call Now</a>
             </div>
           </motion.nav>
         )}
